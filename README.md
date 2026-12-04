@@ -24,6 +24,33 @@ The objective was to deploy a functional website using Amazon EC2, configure a L
 The website was deployed on an EC2 instance within a public subnet in the Ohio AWS Region (us-east-2).
 
 Incoming HTTP requests were permitted through a security group and processed by an Apache web server running on Amazon Linux 2023.
+```mermaid
+flowchart TD
+    U[Website Visitors] -->|HTTP Port 80| IGW
+
+    subgraph AWS["AWS Cloud - Ohio us-east-2"]
+        IGW[Internet Gateway]
+
+        subgraph VPC["Default VPC"]
+            subgraph SUB["Public Subnet"]
+                SG[Security Group]
+                EC2["Amazon EC2 - t3.micro"]
+                AP[Apache HTTP Server]
+                WEB[SELVA Website]
+                EBS["Amazon EBS - 8 GiB gp3"]
+
+                SG --> EC2
+                EC2 --> AP
+                AP --> WEB
+                EC2 --- EBS
+            end
+        end
+
+        IGW --> SG
+        BUD[AWS Budgets - Cost Monitoring]
+    end
+```
+
 
 ## Infrastructure Configuration
 
