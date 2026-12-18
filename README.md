@@ -119,7 +119,7 @@ The issue was resolved by accessing the website through HTTP. A future productio
 
 ### Apache Server Status
 
-![Apache Status](screenshots/04-apache-server-status.png)
+![Apache Status](screenshots/04-apache-server-statues.png)
 
 ### AWS Budget
 
